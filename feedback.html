@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<title>Feedback Form</title>
+	<link rel="stylesheet" type="text/css" href="css/feedback.css">
+</head>
+<body>
+	
+	<header>
+        <a href="mainPage.html" class="logo">Travel</a>
+        <div class="navigation">
+          <div class="navigation-items">
+            <a href="mainPage.html">Home</a>
+            <a href="feedback.html">Feedback</a>
+            <a href="about.html">About</a>
+            <button class="signin" onclick="window.location.href='index.html'">Sign In</button>
+          </div>
+        </div>
+    </header>
+
+
+	<div class="feedback-container">
+		<div class="feedback-header">
+			<h2>Send us your feedback!</h2>
+			<p>Do you have a suggestion or found some bug? Let us know in the field below.</p>
+		</div>
+		<form class="feedback-form" action="feedback.php" method="post">
+			<input type="text" placeholder="Username" name="Name"  required>
+			<input type="email" placeholder="Email" name="Email"  required>
+			<label for="feedback">Do you have any thoughts you'd like to share?</label>
+			<textarea id="feedback"   name="feedbc"  placeholder="Enter your feedback here..." required></textarea>
+
+			<button type="submit"  class="btn" >Send</button>
+		</form>
+	</div>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+        <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <link rel="stylesheet" type="text/css" href="css/booking.css">
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+	<script>
+		function validateForm() {
+			if (isEmpty(document.getElementById('data_3').value.trim())) {
+				alert('First name is required!');
+				return false;
+			}
+			if (isEmpty(document.getElementById('data_4').value.trim())) {
+				alert('Last name is required!');
+				return false;
+			}
+			if (!validateEmail(document.getElementById('data_5').value.trim())) {
+				alert('Email must be a valid email address!');
+				return false;
+			}
+			return true;
+		}
+		function isEmpty(str) { return (str.length == 0 || !str.trim()); }
+		function validateEmail(email) {
+			var re = "";
+			return isEmpty(email) || re.test(email);
+		}
+	</script>
+            <title> Booking</title>
+           
+        </head>
+        <body>
+
+            <header>
+                <a href="mainPage.html" class="logo">Travel</a>
+                <div class="navigation">
+                <div class="navigation-items">
+                    <a href="mainPage.html">Home</a>
+                    <a href="feedback.html">Feedback</a>
+                    <a href="about.html">About</a>
+                    <button class="signin" onclick="window.location.href='index.html'">Sign In</button>
+                </div>
+                </div>
+            </header>
+            <div class="wrapper">
+                <h2>Booking</h2>
+                <form action="booking.php" method="POST">
+
+                    <div class="input-box">
+                    <label for="CIN">CIN</label>
+                    <input type="text" id="CIN" name="CIN" required>
+                </div>
+
+                    <div class="input-box">
+                    <label for="Date_debut">Check-in</label>
+                    <input type="date" id="Date_debut" name="Date_debut" required>
+                </div>
+
+                    <div class="input-box">
+                    <label for="Date_fin"> Check-out</label>
+                    <input type="date" id="Date_fin" name="Date_fin" required>
+                </div>
+
+                    <div class="input-box">
+                    <label for="nomhotel">Hotel name</label>
+                    <input type="text" id="nomhotel" name="nomhotel" required>
+                </div>
+                     
+                    <div class="input-box">
+                    <label for="Type_chambre">Room Type</label>
+                    <select id="Type_chambre" name="Type_chambre" required>
+                        <option value="">Select a room type</option>
+                        <option value="single">Single</option>
+                        <option value="double">Double</option>
+                        <option value="suite">Suite</option>
+                        <option value="family">Family</option>
+                    </select>
+                </div>
+                    <div class="btn">
+                    <input type="submit" name="submit" value="Book now">
+                </form>
+            </div>
+        </body>
+        </html>
